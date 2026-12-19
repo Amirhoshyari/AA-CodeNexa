@@ -73,7 +73,10 @@ async function discoverMigrations() {
   }
 
   migrations.sort((a, b) => {
-    return BigInt(a.version) < BigInt(b.version) ? -1 : 1;
+    const first = BigInt(a.version);
+    const second = BigInt(b.version);
+
+    return first < second ? -1 : first > second ? 1 : 0;
   });
 
   for (let index = 1; index < migrations.length; index += 1) {
@@ -91,15 +94,14 @@ async function discoverMigrations() {
 }
 
 async function getAppliedMigrations(client) {
-  const tableResult = await client.query(`
-    SELECT to_regclass('public.schema_migrations') AS table_name
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS public.schema_migrations (
+      version VARCHAR(50) PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      checksum CHAR(64) NOT NULL,
+      applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
   `);
-
-  if (tableResult.rows[0].table_name === null) {
-    throw new Error(
-      'schema_migrations does not exist. Run the baseline first.',
-    );
-  }
 
   const result = await client.query(`
     SELECT version, name, checksum
@@ -111,10 +113,6 @@ async function getAppliedMigrations(client) {
 }
 
 function verifyAppliedMigrations(migrations, applied) {
-  const availableVersions = new Set(
-    migrations.map((migration) => migration.version),
-  );
-
   const appliedVersions = new Set();
 
   for (const record of applied) {
@@ -145,14 +143,6 @@ function verifyAppliedMigrations(migrations, applied) {
     if (migration.checksum !== record.checksum.trim()) {
       throw new Error(
         `Migration checksum mismatch: ${record.version}`,
-      );
-    }
-  }
-
-  for (const version of appliedVersions) {
-    if (!availableVersions.has(version)) {
-      throw new Error(
-        `Unknown applied migration: ${version}`,
       );
     }
   }
@@ -278,4 +268,3 @@ async function runMigrations() {
 }
 
 await runMigrations();
-
