@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>مدیریت | CodeNexa</title>
+  <link rel="stylesheet" href="../../css/admin/dashboard.css">
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">C</span>
+        <span>Code<span>Nexa</span></span>
+      </a>
+
+      <div class="admin-profile">
+        <div class="avatar">AH</div>
+        <div>
+          <strong>Amir Hoshyari</strong>
+          <small>مدیر سیستم</small>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <span class="nav-label">منوی اصلی</span>
+        <a class="nav-item active" href="index.html">▦ <span>داشبورد</span></a>
+        <a class="nav-item" href="projects.html">▤ <span>درخواست‌های پروژه</span></a>
+        <a class="nav-item" href="consultations.html">◷ <span>مشاوره‌ها</span></a>
+        <a class="nav-item" href="messages.html">✉ <span>پیام‌ها</span></a>
+
+        <span class="nav-label">مدیریت سایت</span>
+        <a class="nav-item" href="../services.html">◇ <span>خدمات</span></a>
+        <a class="nav-item" href="../portfolio.html">▧ <span>نمونه‌کارها</span></a>
+        <a class="nav-item" href="settings.html">⚙ <span>تنظیمات</span></a>
+      </nav>
+
+      <button class="logout-button" id="logoutButton">
+        ↪ <span>خروج از حساب</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton">☰</button>
+        <div>
+          <h1>داشبورد مدیریت</h1>
+          <p>به مرکز مدیریت CodeNexa خوش آمدید.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status"><i></i> سیستم فعال</span>
+          <div class="top-avatar">AH</div>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <span class="eyebrow">CONTROL CENTER</span>
+          <h2>سلام، امیر 👋</h2>
+          <p>وضعیت کسب‌وکار و درخواست‌های جدیدت را از اینجا مدیریت کن.</p>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon purple">♙</div>
+          <span>کل کاربران</span>
+          <strong id="usersCount">—</strong>
+          <small>کاربران ثبت‌نام‌شده</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon blue">▤</div>
+          <span>درخواست پروژه</span>
+          <strong id="projectsCount">—</strong>
+          <small>درخواست‌های ثبت‌شده</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon pink">◷</div>
+          <span>درخواست مشاوره</span>
+          <strong id="consultationsCount">—</strong>
+          <small>مشاوره‌های ثبت‌شده</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon orange">✉</div>
+          <span>پیام‌های جدید</span>
+          <strong id="messagesCount">—</strong>
+          <small>پیام‌های خوانده‌نشده</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>دسترسی سریع</h3>
+              <p>مدیریت بخش‌های مختلف سایت</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a href="projects.html"><span>▤</span> درخواست‌های پروژه <b>←</b></a>
+            <a href="consultations.html"><span>◷</span> درخواست‌های مشاوره <b>←</b></a>
+            <a href="messages.html"><span>✉</span> پیام‌های مشتریان <b>←</b></a>
+          </div>
+        </article>
+
+        <article class="panel system-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>وضعیت سیستم</h3>
+              <p>وضعیت اتصال سرویس‌ها</p>
+            </div>
+          </div>
+          <div class="system-row">
+            <span>سرور API</span><b class="online">متصل</b>
+          </div>
+          <div class="system-row">
+            <span>پایگاه داده</span><b class="online">متصل</b>
+          </div>
+          <div class="system-row">
+            <span>حساب مدیریت</span><b class="online">فعال</b>
+          </div>
+          <div class="system-row">
+            <span>دریافت آمار</span><b id="dashboardStatus">در حال بررسی</b>
+          </div>
+        </article>
+      </section>
+
+      <footer>© 2026 CodeNexa — پنل مدیریت</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="../../js/admin/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود مدیر | CodeNexa</title>
+  <link rel="stylesheet" href="../../css/admin/login.css">
+  <script type="module" src="../../js/admin/login.js"></script>
+</head>
+<body>
+  <main class="login-container">
+    <section class="login-card">
+      <div class="brand">Code<span>Nexa</span></div>
+      <div class="icon">⌘</div>
+      <h1>ورود به پنل مدیریت</h1>
+      <p class="subtitle">برای ادامه، اطلاعات حساب مدیر را وارد کنید.</p>
+
+      <form id="loginForm">
+        <label for="email">ایمیل</label>
+        <input id="email" type="email" autocomplete="username"
+          placeholder="example@email.com" required>
+
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password"
+          autocomplete="current-password" placeholder="رمز عبور"
+          required minlength="8">
+
+        <button id="loginButton" type="submit">ورود به پنل</button>
+        <p id="errorMessage" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

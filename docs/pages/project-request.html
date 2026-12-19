@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta
+    name="description"
+    content="ثبت درخواست طراحی و توسعه پروژه در CodeNexa"
+  >
+
+  <title>ثبت درخواست پروژه | CodeNexa</title>
+
+  <link rel="stylesheet" href="../css/pages/project-request.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Code<span>Nexa</span></span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html">خانه</a>
+        <a href="index.html#portfolio">نمونه‌کارها</a>
+        <a href="index.html#services">خدمات</a>
+        <a href="index.html#contact">ارتباط با ما</a>
+      </nav>
+
+      <a href="index.html" class="header-button">
+        بازگشت به سایت
+      </a>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="request-hero">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">START YOUR PROJECT</span>
+
+          <h1>درخواست اجرای پروژه</h1>
+
+          <p>
+            ایده و نیاز خود را با ما به اشتراک بگذارید.
+            اطلاعات شما بررسی می‌شود و برای ادامه همکاری با شما ارتباط می‌گیریم.
+          </p>
+        </div>
+
+        <form id="projectRequestForm" class="request-form">
+
+          <div class="form-section">
+            <h2>اطلاعات تماس</h2>
+            <p>راه‌های ارتباطی خود را وارد کنید.</p>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="fullName">نام و نام خانوادگی</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="full_name"
+                  minlength="2"
+                  maxlength="120"
+                  placeholder="نام خود را وارد کنید"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email">آدرس ایمیل</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  maxlength="255"
+                  placeholder="example@email.com"
+                  autocomplete="email"
+                  dir="ltr"
+                  required
+                >
+              </div>
+
+              <div class="form-group full-width">
+                <label for="phone">شماره تماس</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  minlength="8"
+                  maxlength="30"
+                  placeholder="شماره تماس خود را وارد کنید"
+                  autocomplete="tel"
+                  dir="ltr"
+                  required
+                >
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="form-section">
+            <h2>جزئیات پروژه</h2>
+            <p>اطلاعات مربوط به پروژه موردنظر را تکمیل کنید.</p>
+
+            <div class="form-grid">
+
+              <div class="form-group full-width">
+                <label for="projectTitle">عنوان پروژه</label>
+                <input
+                  type="text"
+                  id="projectTitle"
+                  name="project_title"
+                  minlength="3"
+                  maxlength="180"
+                  placeholder="مثلاً طراحی وب‌سایت فروشگاهی"
+                  required
+                >
+              </div>
+
+              <div class="form-group full-width">
+                <label for="serviceId">خدمت موردنظر</label>
+                <select
+                  id="serviceId"
+                  name="service_id"
+                  required
+                >
+                  <option value="">در حال دریافت خدمات...</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="description">توضیحات کامل پروژه</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="7"
+                  minlength="10"
+                  maxlength="10000"
+                  placeholder="درباره ایده، امکانات موردنیاز و انتظارات خود توضیح دهید..."
+                  required
+                ></textarea>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="form-section">
+            <h2>بودجه و زمان‌بندی</h2>
+            <p>این اطلاعات به ما کمک می‌کند پیشنهاد دقیق‌تری ارائه دهیم.</p>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="budgetMin">حداقل بودجه (تومان)</label>
+                <input
+                  type="number"
+                  id="budgetMin"
+                  name="budget_min"
+                  min="0"
+                  step="1"
+                  placeholder="اختیاری"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="budgetMax">حداکثر بودجه (تومان)</label>
+                <input
+                  type="number"
+                  id="budgetMax"
+                  name="budget_max"
+                  min="0"
+                  step="1"
+                  placeholder="اختیاری"
+                >
+              </div>
+
+              <div class="form-group full-width">
+                <label for="preferredDeadline">زمان تحویل موردنظر</label>
+                <input
+                  type="date"
+                  id="preferredDeadline"
+                  name="preferred_deadline"
+                >
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-footer">
+
+            <p class="form-note">
+              اطلاعات شما فقط برای بررسی و پیگیری درخواست استفاده می‌شود.
+            </p>
+
+            <button
+              type="submit"
+              id="submitRequestButton"
+              class="primary-button"
+            >
+              ثبت درخواست پروژه
+            </button>
+
+          </div>
+
+          <div
+            id="requestStatus"
+            class="request-status"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div
+            id="requestResult"
+            class="request-result"
+            hidden
+          >
+            <h3>درخواست شما ثبت شد.</h3>
+            <p id="requestReference"></p>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Code<span>Nexa</span></span>
+      </a>
+
+      <p>© 2026 CodeNexa — تمامی حقوق محفوظ است.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/project-request.js"></script>
+
+</body>
+</html>

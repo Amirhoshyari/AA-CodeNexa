@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت مشاوره‌ها | CodeNexa</title>
+
+  <link rel="stylesheet" href="../../css/admin/dashboard.css">
+  <link rel="stylesheet" href="../../css/admin/consultations.css">
+
+  <script type="module" src="../../js/admin/consultations.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Code<span>Nexa</span></div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html">داشبورد</a>
+        <a href="projects.html">درخواست‌های پروژه</a>
+        <a href="consultations.html" class="active">مشاوره‌ها</a>
+        <a href="messages.html">پیام‌ها</a>
+      </nav>
+
+      <button id="logoutButton" class="logout-button">
+        خروج از حساب
+      </button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <button id="menuButton" class="menu-button">☰</button>
+
+        <div>
+          <h1>مدیریت مشاوره‌ها</h1>
+          <p>بررسی و پیگیری درخواست‌های مشاوره مشتریان</p>
+        </div>
+      </header>
+
+      <section class="consultations-toolbar">
+        <div>
+          <h2>فهرست درخواست‌های مشاوره</h2>
+          <p>تمام درخواست‌های ثبت‌شده مشتریان</p>
+        </div>
+
+        <button id="refreshButton" class="refresh-button">
+          بروزرسانی
+        </button>
+      </section>
+
+      <section class="consultations-panel">
+
+        <div id="loading" class="message-state">
+          در حال دریافت درخواست‌ها...
+        </div>
+
+        <div id="errorMessage" class="message-state error" hidden></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>مشتری</th>
+                <th>موضوع مشاوره</th>
+                <th>ایمیل</th>
+                <th>شماره تماس</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody id="consultationsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="message-state" hidden>
+          هنوز درخواست مشاوره‌ای ثبت نشده است.
+        </div>
+
+        <div class="pagination">
+          <button id="previousButton" disabled>قبلی</button>
+          <span id="pageInfo">صفحه ۱</span>
+          <button id="nextButton" disabled>بعدی</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>

@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="CodeNexa؛ طراحی و توسعه وب‌سایت‌ها و راهکارهای دیجیتال حرفه‌ای.">
+
+  <title>CodeNexa | طراحی و توسعه راهکارهای دیجیتال</title>
+
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Code<span>Nexa</span></span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#home">خانه</a>
+        <a href="#portfolio">نمونه‌کارها</a>
+        <a href="#services">خدمات</a>
+        <a href="#project-request">درخواست پروژه</a>
+        <a href="#consultation">مشاوره</a>
+        <a href="#contact">ارتباط با ما</a>
+      </nav>
+
+      <a href="#project-request" class="header-button">شروع همکاری</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <span class="eyebrow">DIGITAL SOLUTIONS & DEVELOPMENT</span>
+
+          <h1>
+            ایده‌های شما،
+            <span>تجربه‌های دیجیتال</span>
+            متفاوت
+          </h1>
+
+          <p>
+            در CodeNexa ایده‌ها را به محصولات دیجیتال حرفه‌ای تبدیل می‌کنیم؛
+            از طراحی وب‌سایت تا توسعه راهکارهای هوشمند.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#portfolio" class="primary-button">مشاهده نمونه‌کارها</a>
+            <a href="#project-request" class="secondary-button">ثبت درخواست پروژه</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-glow"></div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span></span>
+              <span></span>
+              <span></span>
+              <small>CodeNexa.dev</small>
+            </div>
+
+            <div class="code-content" dir="ltr">
+              <p><span>const</span> future = {}</p>
+              <p>future.ideas = <span>"creative"</span>;</p>
+              <p>future.design = <span>"modern"</span>;</p>
+              <p>future.code = <span>"powerful"</span>;</p>
+              <p class="code-success">BuildSomethingGreat();</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">OUR WORK</span>
+          <h2>نمونه‌کارهای ما</h2>
+          <p>بخشی از پروژه‌هایی که با خلاقیت و فناوری ساخته‌ایم.</p>
+        </div>
+
+        <div id="portfolioStatus" class="portfolio-status">
+          در حال دریافت نمونه‌کارها...
+        </div>
+
+        <div id="portfolioGrid" class="portfolio-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">WHAT WE DO</span>
+          <h2>خدمات CodeNexa</h2>
+          <p>راهکارهای تخصصی ما برای تبدیل ایده‌های شما به محصولات دیجیتال.</p>
+        </div>
+
+        <div id="servicesStatus" class="portfolio-status">
+          در حال دریافت خدمات...
+        </div>
+
+        <div id="servicesGrid" class="services-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- Project Request -->
+    <section class="contact-section" id="project-request">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">START YOUR PROJECT</span>
+          <h2>درخواست اجرای پروژه</h2>
+          <p>
+            مشخصات پروژه خود را وارد کنید تا درخواست شما برای بررسی ثبت شود.
+          </p>
+        </div>
+
+        <form id="projectRequestForm" class="contact-form">
+
+          <div class="contact-form-grid">
+
+            <div class="form-group">
+              <label for="projectFullName">نام و نام خانوادگی</label>
+              <input
+                type="text"
+                id="projectFullName"
+                name="full_name"
+                minlength="2"
+                maxlength="120"
+                placeholder="نام خود را وارد کنید"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="projectEmail">ایمیل</label>
+              <input
+                type="email"
+                id="projectEmail"
+                name="email"
+                maxlength="255"
+                placeholder="example@email.com"
+                dir="ltr"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="projectPhone">شماره تماس</label>
+              <input
+                type="tel"
+                id="projectPhone"
+                name="phone"
+                maxlength="30"
+                placeholder="شماره تماس"
+                dir="ltr"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="projectService">نوع خدمت</label>
+              <select id="projectService" name="service_id" required>
+                <option value="">در حال دریافت خدمات...</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="projectTitle">عنوان پروژه</label>
+              <input
+                type="text"
+                id="projectTitle"
+                name="project_title"
+                minlength="3"
+                maxlength="180"
+                placeholder="مثلاً طراحی فروشگاه اینترنتی"
+                required
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="projectDescription">توضیحات پروژه</label>
+              <textarea
+                id="projectDescription"
+                name="description"
+                rows="6"
+                minlength="10"
+                maxlength="10000"
+                placeholder="نیازمندی‌ها و توضیحات پروژه خود را بنویسید..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="projectBudgetMin">حداقل بودجه (تومان)</label>
+              <input
+                type="number"
+                id="projectBudgetMin"
+                name="budget_min"
+                min="0"
+                placeholder="حداقل بودجه"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="projectBudgetMax">حداکثر بودجه (تومان)</label>
+              <input
+                type="number"
+                id="projectBudgetMax"
+                name="budget_max"
+                min="0"
+                placeholder="حداکثر بودجه"
+              >
+            </div>
+
+          </div>
+
+          <div class="contact-form-footer">
+            <p id="projectRequestStatus" role="status" aria-live="polite"></p>
+
+            <button
+              type="submit"
+              id="projectRequestSubmitButton"
+              class="primary-button"
+            >
+              ثبت درخواست پروژه
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Consultation -->
+    <section class="contact-section" id="consultation">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">BOOK A CONSULTATION</span>
+          <h2>درخواست مشاوره</h2>
+          <p>
+            برای بررسی ایده یا دریافت راهنمایی تخصصی، فرم زیر را تکمیل کنید.
+          </p>
+        </div>
+
+        <form id="consultationForm" class="contact-form">
+
+          <div class="contact-form-grid">
+
+            <div class="form-group">
+              <label for="consultationFullName">نام و نام خانوادگی</label>
+              <input
+                type="text"
+                id="consultationFullName"
+                name="full_name"
+                minlength="2"
+                maxlength="120"
+                placeholder="نام خود را وارد کنید"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="consultationEmail">ایمیل</label>
+              <input
+                type="email"
+                id="consultationEmail"
+                name="email"
+                maxlength="255"
+                placeholder="example@email.com"
+                dir="ltr"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="consultationPhone">شماره تماس</label>
+              <input
+                type="tel"
+                id="consultationPhone"
+                name="phone"
+                maxlength="30"
+                placeholder="شماره تماس"
+                dir="ltr"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="preferredDate">تاریخ پیشنهادی مشاوره</label>
+              <input
+                type="date"
+                id="preferredDate"
+                name="preferred_date"
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="consultationSubject">موضوع مشاوره</label>
+              <input
+                type="text"
+                id="consultationSubject"
+                name="subject"
+                minlength="3"
+                maxlength="180"
+                placeholder="موضوع موردنظر خود را بنویسید"
+                required
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="consultationMessage">توضیحات</label>
+              <textarea
+                id="consultationMessage"
+                name="message"
+                rows="6"
+                minlength="10"
+                maxlength="10000"
+                placeholder="موضوع و جزئیات موردنظر خود را توضیح دهید..."
+                required
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="contact-form-footer">
+            <p id="consultationStatus" role="status" aria-live="polite"></p>
+
+            <button
+              type="submit"
+              id="consultationSubmitButton"
+              class="primary-button"
+            >
+              ثبت درخواست مشاوره
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">LET'S WORK TOGETHER</span>
+          <h2>با ما در ارتباط باشید</h2>
+          <p>برای شروع همکاری یا دریافت اطلاعات بیشتر، پیام خود را ارسال کنید.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+
+          <div class="contact-form-grid">
+
+            <div class="form-group">
+              <label for="contactName">نام و نام خانوادگی</label>
+              <input
+                type="text"
+                id="contactName"
+                name="full_name"
+                placeholder="نام خود را وارد کنید"
+                minlength="2"
+                maxlength="120"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">ایمیل</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                placeholder="example@email.com"
+                maxlength="255"
+                required
+                dir="ltr"
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="contactSubject">موضوع پیام</label>
+              <input
+                type="text"
+                id="contactSubject"
+                name="subject"
+                placeholder="موضوع پیام خود را بنویسید"
+                minlength="3"
+                maxlength="180"
+                required
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="contactMessage">متن پیام</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="6"
+                minlength="10"
+                maxlength="10000"
+                placeholder="توضیحات یا درخواست خود را بنویسید..."
+                required
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="contact-form-footer">
+            <p id="contactStatus" role="status" aria-live="polite"></p>
+
+            <button
+              type="submit"
+              id="contactSubmitButton"
+              class="primary-button"
+            >
+              ارسال پیام
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <a href="#home" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Code<span>Nexa</span></span>
+      </a>
+
+      <p>© 2026 CodeNexa — تمامی حقوق محفوظ است.</p>
+
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/home.js"></script>
+
+</body>
+</html>
