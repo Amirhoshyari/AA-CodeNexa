@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3000/api/v1';
+const API_URL = 'https://aa-codenexa.onrender.com/api/v1';
 
 const elements = {
   table: document.getElementById('projectsTableBody'),
