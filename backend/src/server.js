@@ -20,6 +20,7 @@ import consultationsRouter from './modules/consultations/consultations.routes.js
 import contactRouter from './modules/contact/contact.routes.js';
 import adminRouter from './modules/admin/admin.routes.js';
 import portfolioAdminRouter from './modules/admin/portfolio.admin.routes.js';
+import settingsAdminRouter from './modules/admin/settings.admin.routes.js';
 
 import {
   notFoundHandler,
@@ -72,7 +73,7 @@ app.use('/api', rateLimit({
   legacyHeaders: false,
   message: {
     success: false,
-    message: 'تعداد درخواست‌ها بیش از حد مجاز است.',
+    message: 'طھط¹ط¯ط§ط¯ ط¯ط±ط®ظˆط§ط³طھâ€Œظ‡ط§ ط¨غŒط´ ط§ط² ط­ط¯ ظ…ط¬ط§ط² ط§ط³طھ.',
   },
 }));
 
@@ -89,6 +90,7 @@ app.use('/api/v1/contact', contactRouter);
 
 // Administrative routes.
 app.use('/api/v1/admin/portfolio', portfolioAdminRouter);
+app.use('/api/v1/admin/settings', settingsAdminRouter);
 app.use('/api/v1/admin', adminRouter);
 
 // Not found handler.
@@ -103,7 +105,7 @@ app.use((error, req, res, next) => {
   ) {
     return res.status(400).json({
       success: false,
-      message: 'ساختار JSON درخواست معتبر نیست.',
+      message: 'ط³ط§ط®طھط§ط± JSON ط¯ط±ط®ظˆط§ط³طھ ظ…ط¹طھط¨ط± ظ†غŒط³طھ.',
     });
   }
 

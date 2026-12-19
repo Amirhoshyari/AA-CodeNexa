@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات سایت | CodeNexa</title>
+  <link rel="stylesheet" href="../../css/admin/dashboard.css">
+  <link rel="stylesheet" href="../../css/admin/settings.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span>CodeNexa</span></div>
+      <nav class="sidebar-nav">
+        <a href="index.html">داشبورد</a>
+        <a href="services.html">خدمات</a>
+        <a href="projects.html">پروژه‌ها</a>
+        <a href="portfolio.html">نمونه‌کارها</a>
+        <a href="consultations.html">مشاوره‌ها</a>
+        <a href="messages.html">پیام‌ها</a>
+        <a href="settings.html" class="active">تنظیمات سایت</a>
+      </nav>
+      <button id="logoutButton" type="button">خروج از حساب</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuButton" type="button" aria-label="باز کردن منو">☰</button>
+        <h1>تنظیمات سایت</h1>
+      </header>
+
+      <section class="settings-page">
+        <div id="loading" class="message-state">در حال دریافت تنظیمات...</div>
+        <div id="errorMessage" class="message-state error" hidden></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <form id="settingsForm">
+          <section class="settings-card">
+            <h2>اطلاعات اصلی سایت</h2>
+            <label for="siteTitleFa">عنوان سایت (فارسی)</label>
+            <input id="siteTitleFa" name="site_title_fa" type="text" maxlength="150">
+            <label for="siteTitleEn">عنوان سایت (انگلیسی)</label>
+            <input id="siteTitleEn" name="site_title_en" type="text" maxlength="150">
+            <label for="siteDescriptionFa">توضیحات سایت</label>
+            <textarea id="siteDescriptionFa" name="site_description_fa" rows="4" maxlength="1000"></textarea>
+          </section>
+
+          <section class="settings-card">
+            <h2>اطلاعات تماس</h2>
+            <label for="contactEmail">ایمیل تماس</label>
+            <input id="contactEmail" name="contact_email" type="email" maxlength="255">
+            <label for="contactPhone">شماره تماس</label>
+            <input id="contactPhone" name="contact_phone" type="tel" maxlength="50">
+            <label for="contactAddress">آدرس</label>
+            <textarea id="contactAddress" name="contact_address" rows="3" maxlength="500"></textarea>
+          </section>
+
+          <section class="settings-card">
+            <h2>شبکه‌های اجتماعی</h2>
+            <label for="socialInstagram">اینستاگرام</label>
+            <input id="socialInstagram" name="social_instagram" type="url" maxlength="500">
+            <label for="socialTelegram">تلگرام</label>
+            <input id="socialTelegram" name="social_telegram" type="url" maxlength="500">
+            <label for="socialLinkedin">لینکدین</label>
+            <input id="socialLinkedin" name="social_linkedin" type="url" maxlength="500">
+          </section>
+
+          <button id="saveSettingsButton" type="submit">ذخیره تنظیمات</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="../../js/admin/settings.js" defer></script>
+</body>
+</html>
