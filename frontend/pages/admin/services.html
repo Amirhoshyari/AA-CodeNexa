@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت خدمات | CodeNexa</title>
+
+  <link rel="stylesheet" href="../../css/admin/dashboard.css">
+  <link rel="stylesheet" href="../../css/admin/services.css">
+
+  <script type="module" src="../../js/admin/services.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Code<span>Nexa</span></div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html">داشبورد</a>
+        <a href="projects.html">درخواست‌های پروژه</a>
+        <a href="consultations.html">مشاوره‌ها</a>
+        <a href="messages.html">پیام‌ها</a>
+        <a href="services.html" class="active">مدیریت خدمات</a>
+      </nav>
+
+      <button id="logoutButton" class="logout-button">
+        خروج از حساب
+      </button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <button id="menuButton" class="menu-button">☰</button>
+        <div>
+          <h1>مدیریت خدمات</h1>
+          <p>افزودن، ویرایش و مدیریت خدمات CodeNexa</p>
+        </div>
+      </header>
+
+      <section class="services-toolbar">
+        <div>
+          <h2>خدمات وب‌سایت</h2>
+          <p>خدماتی که در وب‌سایت به مشتریان نمایش داده می‌شوند</p>
+        </div>
+
+        <button id="addServiceButton" class="primary-button">
+          + افزودن خدمت جدید
+        </button>
+      </section>
+
+      <section id="serviceFormPanel" class="service-form-panel" hidden>
+        <div class="form-heading">
+          <h2 id="formTitle">افزودن خدمت جدید</h2>
+          <button id="cancelFormButton" class="close-button" type="button">
+            بستن
+          </button>
+        </div>
+
+        <form id="serviceForm">
+          <input type="hidden" id="serviceId">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="titleFa">عنوان فارسی</label>
+              <input id="titleFa" name="title_fa" required maxlength="180">
+            </div>
+
+            <div class="form-group">
+              <label for="titleEn">عنوان انگلیسی</label>
+              <input id="titleEn" name="title_en" required maxlength="180" dir="ltr">
+            </div>
+
+            <div class="form-group">
+              <label for="slug">آدرس انگلیسی (Slug)</label>
+              <input id="slug" name="slug" required maxlength="180"
+                     pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr">
+            </div>
+
+            <div class="form-group">
+              <label for="displayOrder">ترتیب نمایش</label>
+              <input id="displayOrder" name="display_order"
+                     type="number" min="0" value="0" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="descriptionFa">توضیحات فارسی</label>
+              <textarea id="descriptionFa" name="description_fa"
+                        rows="4" maxlength="5000"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="descriptionEn">توضیحات انگلیسی</label>
+              <textarea id="descriptionEn" name="description_en"
+                        rows="4" maxlength="5000" dir="ltr"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveServiceButton" class="primary-button">
+              ذخیره خدمت
+            </button>
+
+            <button type="button" id="cancelFormButtonSecondary"
+                    class="secondary-button">
+              انصراف
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="services-panel">
+        <div id="loading" class="message-state">
+          در حال دریافت خدمات...
+        </div>
+
+        <div id="errorMessage" class="message-state error" hidden></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان فارسی</th>
+                <th>عنوان انگلیسی</th>
+                <th>آدرس</th>
+                <th>ترتیب</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody id="servicesTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="message-state" hidden>
+          هنوز خدمتی ثبت نشده است.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>

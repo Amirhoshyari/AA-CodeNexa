@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیام‌های مشتریان | CodeNexa</title>
+
+  <link rel="stylesheet" href="../../css/admin/dashboard.css">
+  <link rel="stylesheet" href="../../css/admin/messages.css">
+  <link rel="stylesheet" href="../../css/admin/messages-details.css">
+
+  <script type="module" src="../../js/admin/messages.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Code<span>Nexa</span></div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html">داشبورد</a>
+        <a href="projects.html">درخواست‌های پروژه</a>
+        <a href="consultations.html">مشاوره‌ها</a>
+        <a href="messages.html" class="active">پیام‌ها</a>
+      </nav>
+
+      <button id="logoutButton" class="logout-button" type="button">
+        خروج از حساب
+      </button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <button id="menuButton" class="menu-button" type="button">☰</button>
+        <div>
+          <h1>پیام‌های مشتریان</h1>
+          <p>مدیریت پیام‌های ارسال‌شده از طریق وب‌سایت</p>
+        </div>
+      </header>
+
+      <section class="messages-toolbar">
+        <div>
+          <h2>صندوق پیام‌ها</h2>
+          <p>مشاهده و پیگیری ارتباطات مشتریان</p>
+        </div>
+
+        <button id="refreshButton" class="refresh-button" type="button">
+          بروزرسانی
+        </button>
+      </section>
+
+      <section class="messages-panel">
+
+        <div id="loading" class="message-state">
+          در حال دریافت پیام‌ها...
+        </div>
+
+        <div id="errorMessage" class="message-state error" hidden></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>فرستنده</th>
+                <th>ایمیل</th>
+                <th>موضوع</th>
+                <th>تاریخ</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody id="messagesTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="message-state" hidden>
+          هنوز پیامی دریافت نشده است.
+        </div>
+
+        <div class="pagination">
+          <button id="previousButton" type="button" disabled>قبلی</button>
+          <span id="pageInfo">صفحه ۱</span>
+          <button id="nextButton" type="button" disabled>بعدی</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Message details modal -->
+  <div
+    id="messageModal"
+    class="message-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="messageModalTitle"
+  >
+    <div class="message-modal-backdrop" data-close-modal></div>
+
+    <section class="message-modal-card">
+
+      <header class="message-modal-header">
+        <div>
+          <span class="modal-eyebrow">CODENEXA · INBOX</span>
+          <h2 id="messageModalTitle">جزئیات پیام مشتری</h2>
+        </div>
+
+        <button
+          id="closeMessageModal"
+          class="modal-close-button"
+          type="button"
+          aria-label="بستن"
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="message-details-grid">
+
+        <div class="message-detail-item">
+          <span>نام فرستنده</span>
+          <strong id="detailName">—</strong>
+        </div>
+
+        <div class="message-detail-item">
+          <span>ایمیل</span>
+          <strong id="detailEmail" dir="ltr">—</strong>
+        </div>
+
+        <div class="message-detail-item">
+          <span>موضوع پیام</span>
+          <strong id="detailSubject">—</strong>
+        </div>
+
+        <div class="message-detail-item">
+          <span>تاریخ دریافت</span>
+          <strong id="detailDate">—</strong>
+        </div>
+
+      </div>
+
+      <div class="message-body-section">
+        <h3>متن کامل پیام</h3>
+        <div id="detailMessage" class="message-body-content"></div>
+      </div>
+
+      <footer class="message-modal-footer">
+        <button
+          id="closeMessageModalFooter"
+          class="modal-footer-button"
+          type="button"
+        >
+          بستن پنجره
+        </button>
+      </footer>
+
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

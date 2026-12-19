@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>مدیریت نمونه‌کارها | CodeNexa</title>
+  <link rel="stylesheet" href="../../css/admin/portfolio.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">Code<span>Nexa</span></div>
+
+      <nav class="navigation">
+        <a href="index.html">داشبورد</a>
+        <a href="projects.html">درخواست‌های پروژه</a>
+        <a href="consultations.html">مشاوره‌ها</a>
+        <a href="messages.html">پیام‌ها</a>
+        <a href="services.html">مدیریت خدمات</a>
+        <a href="portfolio.html" class="active">مدیریت نمونه‌کارها</a>
+      </nav>
+
+      <button id="logoutButton" class="logout-button">خروج از حساب</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <div>
+          <h1>مدیریت نمونه‌کارها</h1>
+          <p>ایجاد، ویرایش و انتشار پروژه‌های CodeNexa</p>
+        </div>
+
+        <button id="addProjectButton" class="primary-button">
+          + افزودن نمونه‌کار جدید
+        </button>
+      </header>
+
+      <section class="content-panel">
+
+        <div class="panel-header">
+          <h2>فهرست نمونه‌کارها</h2>
+          <button id="refreshButton" class="secondary-button">
+            بروزرسانی
+          </button>
+        </div>
+
+        <div id="pageStatus" class="status-message">
+          در حال دریافت اطلاعات...
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان فارسی</th>
+                <th>عنوان انگلیسی</th>
+                <th>دسته‌بندی</th>
+                <th>ترتیب</th>
+                <th>وضعیت انتشار</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody id="projectsTableBody">
+              <tr>
+                <td colspan="6">در حال بارگذاری...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 id="modalTitle">افزودن نمونه‌کار</h2>
+        <button type="button" id="closeModalButton" class="close-button">×</button>
+      </div>
+
+      <form id="projectForm">
+
+        <input type="hidden" id="projectId">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="titleFa">عنوان فارسی</label>
+            <input id="titleFa" name="title_fa" required maxlength="180">
+          </div>
+
+          <div class="form-group">
+            <label for="titleEn">عنوان انگلیسی</label>
+            <input id="titleEn" name="title_en" required maxlength="180">
+          </div>
+
+          <div class="form-group">
+            <label for="slug">آدرس انگلیسی (Slug)</label>
+            <input id="slug" name="slug" required maxlength="180" dir="ltr"
+              placeholder="professional-website">
+          </div>
+
+          <div class="form-group">
+            <label for="category">دسته‌بندی</label>
+            <input id="category" name="category" maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label for="coverImage">آدرس تصویر کاور</label>
+            <input id="coverImage" name="cover_image" dir="ltr" maxlength="2000"
+              placeholder="https://example.com/image.jpg">
+          </div>
+
+          <div class="form-group">
+            <label for="projectUrl">آدرس پروژه</label>
+            <input id="projectUrl" name="project_url" dir="ltr" maxlength="2000"
+              placeholder="https://example.com">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="descriptionFa">توضیحات فارسی</label>
+            <textarea id="descriptionFa" name="description_fa" rows="4"
+              maxlength="10000"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="descriptionEn">توضیحات انگلیسی</label>
+            <textarea id="descriptionEn" name="description_en" rows="4"
+              maxlength="10000" dir="ltr"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="displayOrder">ترتیب نمایش</label>
+            <input id="displayOrder" name="display_order" type="number"
+              min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" id="saveProjectButton" class="primary-button">
+            ذخیره نمونه‌کار
+          </button>
+
+          <button type="button" id="cancelModalButton" class="secondary-button">
+            انصراف
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="../../js/admin/portfolio.js"></script>
+</body>
+</html>
