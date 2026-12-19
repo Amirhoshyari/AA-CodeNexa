@@ -1,13 +1,14 @@
 
-import 'dotenv/config';
-
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { rateLimit } from 'express-rate-limit';
 
+import { env } from './config/env.js';
 import { pool } from './config/database.js';
+
+import { createCsrfProtection } from './middleware/csrf.middleware.js';
 
 import healthRouter from './modules/health/health.routes.js';
 import authRouter from './modules/auth/auth.routes.js';
@@ -27,21 +28,27 @@ import {
 
 const app = express();
 
-const PORT = Number(process.env.PORT || 3000);
-const NODE_ENV = process.env.NODE_ENV || 'development';
+const PORT = env.PORT;
+const NODE_ENV = env.NODE_ENV;
+const allowedOrigins = env.CORS_ORIGINS;
 
 app.disable('x-powered-by');
 
-app.use(helmet());
+// Security headers.
+// HSTS is enabled only in production.
+app.use(helmet({
+  strictTransportSecurity: NODE_ENV === 'production'
+    ? {
+        maxAge: 31536000,
+        includeSubDomains: false,
+      }
+    : false,
+}));
 
-const allowedOrigins = (
-  process.env.CORS_ORIGINS ||
-  'http://127.0.0.1:5500,http://localhost:5500'
-)
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// CSRF protection.
+app.use('/api', createCsrfProtection(allowedOrigins));
 
+// CORS configuration.
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
@@ -53,9 +60,11 @@ app.use(cors({
   credentials: true,
 }));
 
+// Request parsing.
 app.use(express.json({ limit: '20kb' }));
 app.use(cookieParser());
 
+// Global API rate limit.
 app.use('/api', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -67,8 +76,8 @@ app.use('/api', rateLimit({
   },
 }));
 
+// Public routes.
 app.use('/api/v1/health', healthRouter);
-
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/auth', authPrivateRouter);
 
@@ -78,11 +87,14 @@ app.use('/api/v1/project-requests', projectRequestsRouter);
 app.use('/api/v1/consultations', consultationsRouter);
 app.use('/api/v1/contact', contactRouter);
 
+// Administrative routes.
 app.use('/api/v1/admin/portfolio', portfolioAdminRouter);
 app.use('/api/v1/admin', adminRouter);
 
+// Not found handler.
 app.use(notFoundHandler);
 
+// Invalid JSON handler.
 app.use((error, req, res, next) => {
   if (
     error instanceof SyntaxError &&
@@ -98,11 +110,12 @@ app.use((error, req, res, next) => {
   return next(error);
 });
 
+// Global error handler.
 app.use(errorHandler);
 
 const server = app.listen(PORT, () => {
   console.log(
-    `CodeNexa API running at http://localhost:${PORT} (${NODE_ENV})`,
+    `CodeNexa API listening on port ${PORT} (${NODE_ENV})`,
   );
 });
 

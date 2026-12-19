@@ -14,6 +14,8 @@ router.use(authenticateToken, requireRole('admin'));
 
 const idSchema = z.coerce.number().int().positive();
 
+// Schema used when creating a project.
+// display_order defaults to zero only during creation.
 const projectSchema = z.object({
   title_fa: z.string().trim().min(2).max(180),
   title_en: z.string().trim().min(2).max(180),
@@ -27,7 +29,21 @@ const projectSchema = z.object({
   display_order: z.number().int().min(0).default(0),
 });
 
-const updateSchema = projectSchema.partial().refine(
+// Separate schema for updates.
+// No field has a default value, so an empty object stays empty.
+const updateSchema = z.object({
+  title_fa: z.string().trim().min(2).max(180).optional(),
+  title_en: z.string().trim().min(2).max(180).optional(),
+  slug: z.string().trim().min(2).max(180)
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .optional(),
+  description_fa: z.string().trim().max(10000).nullable().optional(),
+  description_en: z.string().trim().max(10000).nullable().optional(),
+  category: z.string().trim().max(100).nullable().optional(),
+  cover_image: z.string().trim().max(2000).nullable().optional(),
+  project_url: z.string().trim().max(2000).nullable().optional(),
+  display_order: z.number().int().min(0).optional(),
+}).refine(
   (data) => Object.keys(data).length > 0,
   { message: 'حداقل یک فیلد برای ویرایش لازم است.' },
 );
@@ -41,12 +57,12 @@ router.get('/', async (req, res, next) => {
       ORDER BY display_order ASC, id DESC
     `);
 
-    res.json({
+    return res.json({
       success: true,
       data: { projects: result.rows },
     });
   } catch (error) {
-    next(error);
+    return next(error);
   }
 });
 
@@ -86,7 +102,7 @@ router.post('/', async (req, res, next) => {
       ],
     );
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: 'نمونه‌کار با موفقیت ایجاد شد.',
       data: { project: result.rows[0] },
@@ -99,7 +115,7 @@ router.post('/', async (req, res, next) => {
       });
     }
 
-    next(error);
+    return next(error);
   }
 });
 
@@ -121,7 +137,7 @@ router.patch('/:id', async (req, res, next) => {
     const values = fields.map((field) => data[field]);
 
     const assignments = fields.map(
-      (field, index) => `${field} = $${index + 1}`
+      (field, index) => `${field} = $${index + 1}`,
     );
 
     values.push(id.data);
@@ -141,7 +157,7 @@ router.patch('/:id', async (req, res, next) => {
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: 'نمونه‌کار ویرایش شد.',
       data: { project: result.rows[0] },
@@ -154,7 +170,7 @@ router.patch('/:id', async (req, res, next) => {
       });
     }
 
-    next(error);
+    return next(error);
   }
 });
 
@@ -186,7 +202,7 @@ router.patch('/:id/publish', async (req, res, next) => {
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: published.data
         ? 'نمونه‌کار منتشر شد.'
@@ -194,7 +210,7 @@ router.patch('/:id/publish', async (req, res, next) => {
       data: { project: result.rows[0] },
     });
   } catch (error) {
-    next(error);
+    return next(error);
   }
 });
 

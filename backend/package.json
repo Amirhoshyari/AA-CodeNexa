@@ -7,7 +7,10 @@
   "scripts": {
     "test": "node --test",
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migration-status.js",
+    "migrate:baseline": "node scripts/baseline-migrations.js"
   },
   "keywords": [],
   "author": "",

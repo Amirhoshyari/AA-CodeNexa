@@ -160,5 +160,48 @@ test('Does not expose the X-Powered-By header', async () => {
   const response = await fetch(`${baseUrl}/api/v1/not-existing`);
 
   assert.equal(response.headers.get('x-powered-by'), null);
-  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('Includes X-Content-Type-Options nosniff', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/not-existing`);
+
+  assert.equal(
+    response.headers.get('x-content-type-options'),
+    'nosniff',
+  );
+});
+
+test('Includes X-Frame-Options protection', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/not-existing`);
+
+  assert.ok(
+    ['DENY', 'SAMEORIGIN'].includes(
+      response.headers.get('x-frame-options'),
+    ),
+  );
+});
+
+test('Includes a Content-Security-Policy header', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/not-existing`);
+
+  assert.ok(
+    response.headers.get('content-security-policy'),
+    'Content-Security-Policy header should exist.',
+  );
+});
+
+test('Does not enable HSTS outside production', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/not-existing`);
+
+  assert.equal(
+    response.headers.get('strict-transport-security'),
+    null,
+  );
+});
+
+test('Does not expose Express or runtime identification headers', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/not-existing`);
+
+  assert.equal(response.headers.get('x-powered-by'), null);
+  assert.equal(response.headers.get('server'), null);
 });
